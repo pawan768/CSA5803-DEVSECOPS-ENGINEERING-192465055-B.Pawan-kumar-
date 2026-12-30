@@ -1,0 +1,29 @@
+library(dygraphs)
+library(xts)
+
+date <- as.Date("2026-01-01") + 0:5
+
+data <- xts(
+  cbind(
+    DevOps = c(40, 50, 60, 65, 75, 80),
+    DevSecOps = c(35, 45, 55, 70, 85, 95)
+  ),
+  order.by=date
+)
+
+dygraph(data, main="DevOps vs DevSecOps Comparison",
+        ylab="Performance Score",
+        xlab="Date") %>%
+
+  dySeries("DevOps", color="#2563EB") %>%
+
+  dySeries("DevSecOps", color="#16A34A") %>%
+
+  dyOptions(
+    drawPoints=TRUE,
+    pointSize=4,
+    strokeWidth=3,
+    gridLineColor="#DDDDDD"
+  ) %>%
+
+  dyLegend(show="always", width=250)
