@@ -1,0 +1,43 @@
+library(DiagrammeR)
+
+grViz("
+digraph tools {
+
+  graph [
+    rankdir=TB,
+    bgcolor=white,
+    label='R TOOL INSTALLATION AND CONFIGURATION',
+    labelloc=t,
+    fontsize=20,
+    fontname=Arial,
+    nodesep=0.5,
+    ranksep=0.6
+  ]
+
+  node [
+    shape=box,
+    style='rounded,filled',
+    fillcolor='#DCEEFF',
+    color='#2563EB',
+    fontname=Arial,
+    fontsize=13,
+    width=2.5,
+    height=0.7
+  ]
+
+  edge [
+    color='#333333',
+    penwidth=1.5,
+    arrowsize=0.8
+  ]
+
+  A [label='Start RStudio']
+  B [label='Install DiagrammeR']
+  C [label='Load Library']
+  D [label='Configure Package']
+  E [label='Generate Diagram']
+  F [label='Tool Ready', fillcolor='#C8F7D2', color='#16A34A']
+
+  A -> B -> C -> D -> E -> F
+}
+")
