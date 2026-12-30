@@ -1,0 +1,36 @@
+library(dygraphs)
+library(xts)
+
+date <- as.Date("2026-01-01") + 0:5
+
+likelihood <- c(2, 4, 3, 5, 4, 2)
+impact <- c(3, 5, 4, 5, 2, 3)
+
+risk_score <- likelihood * impact
+
+data <- xts(
+  cbind(
+    Likelihood=likelihood,
+    Impact=impact,
+    Risk_Score=risk_score
+  ),
+  order.by=date
+)
+
+dygraph(data, main="Security Risk Matrix Simulation",
+        ylab="Risk Value",
+        xlab="Date") %>%
+
+  dySeries("Likelihood", color="#2563EB") %>%
+
+  dySeries("Impact", color="#F59E0B") %>%
+
+  dySeries("Risk_Score", color="#DC2626") %>%
+
+  dyOptions(
+    drawPoints=TRUE,
+    pointSize=4,
+    strokeWidth=3
+  ) %>%
+
+  dyLegend(show="always")
