@@ -1,0 +1,56 @@
+library(DiagrammeR)
+
+grViz("
+digraph DevSecOps {
+
+  graph [
+    rankdir=LR,
+    bgcolor=white,
+    label='DEVSECOPS LIFECYCLE WORKFLOW',
+    labelloc=t,
+    fontsize=20,
+    fontname=Arial,
+    nodesep=0.4,
+    ranksep=0.5,
+    splines=polyline
+  ]
+
+  node [
+    shape=box,
+    style='rounded,filled',
+    fillcolor='#DCEEFF',
+    color='#2563EB',
+    fontcolor=black,
+    fontname=Arial,
+    fontsize=12,
+    width=1.4,
+    height=0.8
+  ]
+
+  edge [
+    color='#333333',
+    penwidth=1.5,
+    arrowsize=0.8
+  ]
+
+  A [label='PLAN\\nRequirements']
+  B [label='CODE\\nDevelopment']
+  C [label='BUILD\\nCompilation']
+  D [label='TEST\\nSecurity Testing']
+  E [label='RELEASE\\nApproval']
+  F [label='DEPLOY\\nDeployment']
+  G [label='OPERATE\\nMaintenance']
+  H [label='MONITOR\\nMonitoring']
+
+  A -> B -> C -> D -> E -> F -> G -> H
+
+  H -> A [
+    label=' Feedback ',
+    color='#16A34A',
+    fontcolor='#15803D',
+    style=dashed,
+    constraint=false,
+    minlen=3
+  ]
+}
+")
